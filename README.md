@@ -41,7 +41,7 @@ pnpm verify
 1. Version in `package.json` anheben.
 2. Tag `v<version>` pushen.
 3. GitHub Actions baut `dist/`, erstellt das Scoop-Zip, berechnet `SHA256SUMS.txt` und aktualisiert `bucket/pdfzus-merge.json`.
-4. Der Workflow erstellt ein GitHub Release und laedt das ZIP samt Prüfsumme hoch.
+4. Der Workflow erstellt ein GitHub Release und laedt das ZIP samt Pruefsumme hoch.
 5. Nutzer installieren anschliessend ueber `scoop bucket add pdfzus ...` und `scoop install pdfzus/pdfzus-merge`.
 
 ## Bucket-Struktur
@@ -50,11 +50,12 @@ pnpm verify
 bucket/
   pdfzus-merge.json
 scripts/
+  build.mjs
   package-release.mjs
   write-sha256.mjs
   generate-scoop-manifest.mjs
   validate-scoop-manifest.mjs
-  windows-scoop-smoke.ps1
+  windows-package-smoke.ps1
 src/
   index.ts
 runtime/
@@ -72,4 +73,3 @@ runtime/
 
 - Website: [https://pdfzus.de/](https://pdfzus.de/)
 - E-Mail: `support2@pdfzus.de`
-

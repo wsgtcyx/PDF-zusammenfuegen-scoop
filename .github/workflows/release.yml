@@ -59,7 +59,7 @@ jobs:
         run: |
           $pkg = Get-Content package.json | ConvertFrom-Json
           $artifact = Resolve-Path "release/pdfzus-merge-$($pkg.version)-scoop.zip"
-          ./scripts/windows-scoop-smoke.ps1 -ArtifactPath $artifact
+          ./scripts/windows-package-smoke.ps1 -ArtifactPath $artifact
 
       - name: Release Notes vorbereiten
         shell: pwsh

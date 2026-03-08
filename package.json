@@ -1,0 +1,52 @@
+{
+  "name": "pdf-zusammenfuegen-scoop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Scoop-Bucket und CLI fuer lokales PDF Zusammenfuegen mit Ruecklink zu pdfzus.de.",
+  "type": "module",
+  "bin": {
+    "pdfzus-merge": "dist/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://pdfzus.de/",
+  "author": {
+    "name": "pdfzus",
+    "email": "support2@pdfzus.de",
+    "url": "https://pdfzus.de/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wsgtcyx/PDF-zusammenfuegen-scoop.git"
+  },
+  "license": "MIT",
+  "scripts": {
+    "clean": "rimraf dist release coverage",
+    "build": "tsc --build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "package:release": "node ./scripts/package-release.mjs",
+    "hash:release": "node ./scripts/write-sha256.mjs",
+    "manifest:update": "node ./scripts/generate-scoop-manifest.mjs",
+    "manifest:check": "node ./scripts/validate-scoop-manifest.mjs",
+    "verify": "pnpm run clean && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run package:release && pnpm run hash:release && pnpm run manifest:update && pnpm run manifest:check"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "jszip": "^3.10.1",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
+

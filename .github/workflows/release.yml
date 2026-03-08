@@ -1,0 +1,91 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: PNPM aktivieren
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Versionsabgleich pruefen
+        shell: pwsh
+        run: |
+          $pkg = Get-Content package.json | ConvertFrom-Json
+          $tagVersion = "${{ github.ref_name }}".TrimStart("v")
+          if ($pkg.version -ne $tagVersion) {
+            throw "Tag-Version $tagVersion stimmt nicht mit package.json ($($pkg.version)) ueberein."
+          }
+
+      - name: Abhaengigkeiten installieren
+        run: pnpm install --frozen-lockfile
+
+      - name: Tests und Build ausfuehren
+        run: pnpm run typecheck && pnpm run test && pnpm run build
+
+      - name: Release-ZIP erzeugen
+        run: pnpm run package:release
+
+      - name: SHA256-Datei erzeugen
+        run: pnpm run hash:release
+
+      - name: Scoop-Manifest aktualisieren
+        run: pnpm run manifest:update
+
+      - name: Scoop-Manifest validieren
+        run: pnpm run manifest:check
+
+      - name: Scoop Smoke-Test ausfuehren
+        shell: pwsh
+        run: |
+          $pkg = Get-Content package.json | ConvertFrom-Json
+          $artifact = Resolve-Path "release/pdfzus-merge-$($pkg.version)-scoop.zip"
+          ./scripts/windows-scoop-smoke.ps1 -ArtifactPath $artifact
+
+      - name: Release Notes vorbereiten
+        shell: pwsh
+        run: |
+          $pkg = Get-Content package.json | ConvertFrom-Json
+          (Get-Content RELEASE_NOTES.de.md -Raw).Replace('${VERSION}', $pkg.version) | Set-Content release/release-notes.md
+
+      - name: Manifest auf main zurueckschreiben
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git switch -C main-sync origin/main
+          git add bucket/pdfzus-merge.json
+          if (git diff --cached --quiet) {
+            Write-Host "Kein Manifest-Update noetig."
+          } else {
+            git commit -m "chore: update scoop manifest for ${{ github.ref_name }}"
+            git push origin HEAD:main
+          }
+
+      - name: Release veroeffentlichen
+        uses: softprops/action-gh-release@v2
+        with:
+          body_path: release/release-notes.md
+          files: |
+            release/pdfzus-merge-*-scoop.zip
+            release/SHA256SUMS.txt

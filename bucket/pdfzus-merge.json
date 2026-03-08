@@ -5,7 +5,7 @@
   "license": "MIT",
   "depends": "main/nodejs-lts",
   "url": "https://github.com/wsgtcyx/PDF-zusammenfuegen-scoop/releases/download/v0.1.2/pdfzus-merge-0.1.2-scoop.zip",
-  "hash": "68CAB60146F243A053DA0496D84355827B1E17EF86E30D63038251A2476D6AD4",
+  "hash": "5689DB06364B1C21014FD30033A2664A9F2B4ACBA864F4E5A31DDD02451E38D9",
   "bin": [
     [
       "pdfzus-merge.cmd",

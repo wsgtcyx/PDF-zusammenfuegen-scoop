@@ -7,7 +7,7 @@ import JSZip from "jszip";
 const rootDir = resolve(fileURLToPath(new URL("../", import.meta.url)));
 const packageJsonPath = resolve(rootDir, "package.json");
 const releaseDir = resolve(rootDir, "release");
-const distEntryPath = resolve(rootDir, "dist/index.js");
+const distEntryPath = resolve(rootDir, "dist/index.cjs");
 const cmdWrapperPath = resolve(rootDir, "runtime/pdfzus-merge.cmd");
 const psWrapperPath = resolve(rootDir, "runtime/pdfzus-merge.ps1");
 const readmePath = resolve(rootDir, "README.md");
@@ -17,7 +17,7 @@ const artifactName = `pdfzus-merge-${pkg.version}-scoop.zip`;
 const artifactPath = resolve(releaseDir, artifactName);
 
 const zip = new JSZip();
-zip.file("dist/index.js", await readFile(distEntryPath));
+zip.file("dist/index.cjs", await readFile(distEntryPath));
 zip.file("pdfzus-merge.cmd", await readFile(cmdWrapperPath, "utf8"));
 zip.file("pdfzus-merge.ps1", await readFile(psWrapperPath, "utf8"));
 zip.file("README.md", await readFile(readmePath, "utf8"));
@@ -34,4 +34,3 @@ const archive = await zip.generateAsync({
 
 await writeFile(artifactPath, archive);
 console.log(artifactPath);
-

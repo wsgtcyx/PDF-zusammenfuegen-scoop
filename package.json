@@ -1,11 +1,11 @@
 {
   "name": "pdf-zusammenfuegen-scoop",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Scoop-Bucket und CLI fuer lokales PDF Zusammenfuegen mit Ruecklink zu pdfzus.de.",
   "type": "module",
   "bin": {
-    "pdfzus-merge": "dist/index.js"
+    "pdfzus-merge": "dist/index.cjs"
   },
   "engines": {
     "node": ">=20"
@@ -26,11 +26,12 @@
     "build": "node ./scripts/build.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
+    "smoke:dist": "node ./dist/index.cjs --help",
     "package:release": "node ./scripts/package-release.mjs",
     "hash:release": "node ./scripts/write-sha256.mjs",
     "manifest:update": "node ./scripts/generate-scoop-manifest.mjs",
     "manifest:check": "node ./scripts/validate-scoop-manifest.mjs",
-    "verify": "pnpm run clean && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run package:release && pnpm run hash:release && pnpm run manifest:update && pnpm run manifest:check"
+    "verify": "pnpm run clean && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run smoke:dist && pnpm run package:release && pnpm run hash:release && pnpm run manifest:update && pnpm run manifest:check"
   },
   "dependencies": {
     "commander": "^12.1.0",

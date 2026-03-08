@@ -3,7 +3,6 @@ import { Command } from "commander";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { basename, dirname, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
 import { PDFDocument } from "pdf-lib";
 
 export type CliOptions = {
@@ -206,9 +205,16 @@ export const runCli = async (argv: string[], io: CliIo = defaultIo) => {
   return mergePdfFiles(inputs, options, io);
 };
 
-const directEntry = process.argv[1]
-  ? import.meta.url === pathToFileURL(process.argv[1]).href
-  : false;
+const directEntry = (() => {
+  const executedPath = process.argv[1];
+
+  if (!executedPath) {
+    return false;
+  }
+
+  const normalizedPath = executedPath.replace(/\\/g, "/");
+  return /\/(src\/index\.ts|dist\/index\.(js|cjs))$/.test(normalizedPath);
+})();
 
 if (directEntry) {
   runCli(process.argv).catch((error) => {
@@ -218,4 +224,3 @@ if (directEntry) {
     process.exit(1);
   });
 }
-

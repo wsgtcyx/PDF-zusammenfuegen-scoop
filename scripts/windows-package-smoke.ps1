@@ -24,7 +24,7 @@ if (!(Test-Path (Join-Path $extractDir "pdfzus-merge.cmd"))) {
   throw "Wrapper fehlt im Release-ZIP."
 }
 
-if (!(Test-Path (Join-Path $extractDir "dist/index.js"))) {
+if (!(Test-Path (Join-Path $extractDir "dist/index.cjs"))) {
   throw "Gebuendelter CLI-Einstieg fehlt im Release-ZIP."
 }
 

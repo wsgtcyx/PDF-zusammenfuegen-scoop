@@ -11,15 +11,12 @@ await mkdir(outDir, { recursive: true });
 
 await build({
   entryPoints: [resolve(rootDir, "src/index.ts")],
-  outfile: resolve(outDir, "index.js"),
+  outfile: resolve(outDir, "index.cjs"),
   bundle: true,
   platform: "node",
-  format: "esm",
+  format: "cjs",
   target: "node20",
-  sourcemap: false,
-  banner: {
-    js: "#!/usr/bin/env node"
-  }
+  sourcemap: false
 });
 
-console.log(resolve(outDir, "index.js"));
+console.log(resolve(outDir, "index.cjs"));
